@@ -2,6 +2,8 @@
 import "../styles/tokens.css";
 import "../styles/global.css";
 import "../styles/site.css";
+import geologicaCyr from "../assets/fonts/geologica-cyrillic-wght-normal.woff2?url";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; rec?: string; }
 const { lang, title, description, canonical, rec } = Astro.props;
@@ -19,8 +21,8 @@ const { lang, title, description, canonical, rec } = Astro.props;
     <meta property="og:description" content={description} />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#F6F4F3" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preload" href="/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <style is:global>html, body { overflow-x: clip; }</style>
   </head>
