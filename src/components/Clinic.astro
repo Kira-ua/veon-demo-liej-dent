@@ -1,0 +1,54 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import work from "../assets/img/clinic-work.jpg";
+
+// W-F001, W-F011, W-F010; equipment notes follow the clinic's own wording on its site.
+const history = [
+  { year: "1995", text: "Перший кабінет у Львові" },
+  { year: "2010", text: "Відкрилися на Сихові, поруч із родинами, які тут живуть" },
+  { year: "Сьогодні", text: "10 000+ пацієнтів, лікується вже третє покоління родин" },
+];
+const equipment = [
+  { name: "3D комп'ютерний томограф", gives: "Власний КТ і панорамний знімок на місці, у клініці." },
+  { name: "Стоматологічний мікроскоп", gives: "Канали лікуємо під збільшенням: менше ризику пропустити канал чи тріщину." },
+  { name: "Цифровий 3D-сканер", gives: "Оптичні відбитки для коронок і протезів." },
+  { name: "Інтраоральна камера", gives: "Зуб зблизька на екрані під час огляду." },
+];
+---
+<Section id="clinic" class="clinic">
+  <div class="container clinic__grid">
+    <div class="clinic__head">
+      <h2 class="section-title" data-reveal>Клініка і обладнання</h2>
+      <p class="section-sub">Що ми бачимо до лікування.</p>
+    </div>
+
+    <div class="history">
+      <span class="history__line" data-reveal="line-y" aria-hidden="true"></span>
+      <ol class="history__list" aria-label="Історія клініки">
+      {history.map((h) => (
+        <li class="history__item">
+          <span class="history__year">{h.year}</span>
+          <span class="history__text">{h.text}</span>
+        </li>
+      ))}
+      </ol>
+    </div>
+
+    <ol class="equip">
+      {equipment.map((e, i) => (
+        <li class="equip__item">
+          <span class="equip__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="equip__name">{e.name}</h3>
+          <p class="equip__gives">{e.gives}</p>
+        </li>
+      ))}
+    </ol>
+
+    <figure class="clinic__photo">
+      <Picture src={work} formats={["avif", "webp"]} widths={[480, 768, 1152]} sizes="(min-width: 1024px) 50vw, 100vw" alt="Лікар і асистентка під час прийому в кабінеті клініки" loading="lazy" />
+      <figcaption>Прийом у кабінеті на Червоної Калини, 64. <FutureLink note="Розділ у розробці">Детальніше про клініку</FutureLink></figcaption>
+    </figure>
+  </div>
+</Section>

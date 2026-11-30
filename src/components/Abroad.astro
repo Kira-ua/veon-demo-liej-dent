@@ -1,0 +1,35 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinic } from "../data/clinic";
+
+// C-006
+const steps = [
+  "План лікування до приїзду: за вашими датами та знімками.",
+  "Координатор на зв'язку в месенджері.",
+  "Онлайн-знайомство з лікарем, 10–15 хвилин.",
+  "Письмовий план за годину після діагностики на місці.",
+];
+---
+<Section id="abroad" class="abroad">
+  <div class="container abroad__grid">
+    <div class="abroad__head">
+      <h2 class="section-title" data-reveal>Українцям за кордоном</h2>
+      <p class="abroad__figure">70–80 км</p>
+      <p class="abroad__figure-note">від кордону з Польщею. Діти й дорослі можуть лікуватися одночасно.</p>
+    </div>
+    <div class="abroad__body">
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class="step"><span class="step__num" aria-hidden="true">{i + 1}</span><span>{s}</span></li>
+        ))}
+      </ol>
+      <div class="abroad__channels">
+        <a class="btn btn--primary" href={clinic.viber}><Icon name="viber" /><span>Написати у Viber</span></a>
+        <a class="btn btn--secondary" href={`mailto:${clinic.email}`}><Icon name="mail" /><span>{clinic.email}</span></a>
+      </div>
+      <FutureLink note="Розділ у розробці">Детальніше про програму</FutureLink>
+    </div>
+  </div>
+</Section>

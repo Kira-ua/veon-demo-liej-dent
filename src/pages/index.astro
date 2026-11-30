@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Implants from "../components/Implants.astro";
+import Doctors from "../components/Doctors.astro";
+import Clinic from "../components/Clinic.astro";
+import Insurance from "../components/Insurance.astro";
+import Abroad from "../components/Abroad.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { clinic, implantBrands } from "../data/clinic";
+
+const title = "Стоматологія у Львові на Сихові — Ліей-Дент, з 1995 року";
+const description = "Сімейна стоматологія на пр. Червоної Калини, 64: лікування, імплантація з гарантією 15 років, власний 3D КТ. Ціни на сайті, тел. +38 098 034 49 93";
+
+// Schema.org Dentist (SEO-R008): facts from client.json only; no rating (no verified reviews on the page), no postal code (unknown).
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: clinic.name,
+  description,
+  foundingDate: "1995",
+  telephone: [clinic.phone.e164, clinic.phoneCity.e164],
+  email: clinic.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: clinic.street,
+    addressLocality: clinic.city,
+    addressCountry: "UA",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: clinic.geo.lat, longitude: clinic.geo.lng },
+  hasMap: clinic.map,
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "21:00",
+  }],
+  priceRange: "380–31 500 UAH",
+  currenciesAccepted: "UAH",
+  sameAs: [clinic.instagram, clinic.facebookPage, clinic.facebook],
+  employee: [
+    { "@type": "Person", name: "Хімка Володимир Зеновійович", jobTitle: "Засновник клініки, головний лікар, хірург-імплантолог" },
+    { "@type": "Person", name: "Рудніцька Ольга Богданівна", jobTitle: "Дитячий стоматолог" },
+    { "@type": "Person", name: "Чухніцька Лілія Андріївна", jobTitle: "Стоматолог-терапевт" },
+    { "@type": "Person", name: "Гринечко Олеся Олегівна", jobTitle: "Лікар-ортодонт" },
+  ],
+  makesOffer: implantBrands.filter((b) => b.stage1).map((b) => ({
+    "@type": "Offer",
+    name: `Імплантація ${b.name}, I етап`,
+    price: b.stage1!.replace(/\s/g, ""),
+    priceCurrency: "UAH",
+  })),
+};
+---
+<Base lang="uk" title={title} description={description} rec="W-SP-R002,W-SP-R005,SEO-R001,G-R003">
+  <script slot="head" type="application/ld+json" data-rec="SEO-R008" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Implants />
+  <Doctors />
+  <Clinic />
+  <Insurance />
+  <Abroad />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

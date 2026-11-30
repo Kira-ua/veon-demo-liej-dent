@@ -1,0 +1,18 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinic, insurers } from "../data/clinic";
+---
+<Section id="insurance" class="insurance">
+  <div class="container insurance__grid">
+    <h2 class="insurance__title">Страхові програми</h2>
+    <div class="insurance__body">
+      <p class="insurance__lead">Приймаємо пацієнтів за програмами 9 страхових компаній.</p>
+      <ul class="insurers">
+        {insurers.map((n) => <li>{n}</li>)}
+      </ul>
+      <p class="insurance__note">Чи покриває ваша програма лікування, уточніть за телефоном <a class="text-link" href={clinic.phone.href}>{clinic.phone.text}</a>.</p>
+      <FutureLink note="Розділ у розробці">Страхові програми докладно</FutureLink>
+    </div>
+  </div>
+</Section>

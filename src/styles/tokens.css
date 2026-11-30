@@ -1,0 +1,100 @@
+/* Hallmark · shape: long-scroll single page, eight chapters along one timeline · genre: modern-minimal · theme: custom · job: book · idea: "Червона лінія: one thin red timeline 1995 → 2010 → 2026 → 2041 runs through the page; the clinic answers for its patients' teeth for decades and shows prices and doctors up front" · vibe: "calm, exact, homely, red line, decades"
+ * paper: #F6F4F3 · accent: #B32D37 · display: Geologica · body: Sofia Sans · hero: asymmetric left, very large light headline, one sentence, call and Viber, hours, three task routes on the right, red timeline 1995 to 2041 under it, no photo · nav: sticky bar, logo, six anchors, phone as text, book button; mobile logo, call, labelled menu sheet · footer: wine field, red hairline on top, three columns · imagery: client photos · signature: the red line 1995 to 2041
+ * axes: light/geometric-sans/chromatic-red · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no hero photo by intent; the headline and the line carry the fold, real doctor portraits come one chapter later */
+/* Client design tokens from design/concept.md (veon-concept). One system: every colour, face, space and motion value lives here. */
+@font-face {
+  font-family: "Geologica";
+  src: url("/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  src: url("/fonts/geologica-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("/fonts/sofia-sans-cyrillic-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("/fonts/sofia-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* paper, ink */
+  --color-bg: #F6F4F3;
+  --color-well: #ECE6E4;
+  --color-rule: #D8D0CE;
+  --color-text: #1F1A1C;
+  --color-muted: #5E5558;
+  /* brand red: line = graphics only (>= 3:1), accent = actions and links (AA) */
+  --color-line: #D65152;
+  --color-accent: #B32D37;
+  --color-accent-hover: #9A2530;
+  --color-accent-press: #85202A;
+  --color-on-accent: #FCFAF9;
+  --color-accent-ink: var(--color-on-accent);
+  /* wine field */
+  --color-field: #3B1A20;
+  --color-on-field: #F6EDEB;
+  --color-on-field-line: #EE7A80;
+  --color-on-field-muted: #CDB9BB;
+  --color-field-rule: #5A333A;
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Sofia Sans", system-ui, sans-serif;
+
+  /* type scale 1.25 from 16px */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-body: 1.0625rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.75rem, 1.2rem + 1.8vw, 1.9375rem);
+  --text-2xl: clamp(2.25rem, 1.4rem + 3.2vw, 3.0625rem);
+  --text-h1: clamp(2.375rem, 1.45rem + 4.4vw, 5.5rem);
+  --text-figure: clamp(3rem, 1.6rem + 5.6vw, 6.5rem);
+
+  /* 4/8 spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 144px;
+
+  --space: 24px; /* page gutter, grows at 1024 and 1440 */
+  --container: 1360px;
+  --header-h: 72px;
+  --bar-h: 56px;
+  --radius: 6px;
+  --control-h: 48px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur: 420ms;
+  --dur-line: 900ms;
+}
+@media (min-width: 1024px) { :root { --space: 48px; } }
+@media (min-width: 1440px) { :root { --space: 64px; } }
+@media (max-width: 767px) { :root { --header-h: 64px; } }

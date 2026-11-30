@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+import { clinic } from "../data/clinic";
+---
+<div class="callbar" data-callbar data-rec="I-R01,W-SP-R009,G-R002">
+  <a class="btn btn--primary callbar__btn" href={clinic.phone.href}><Icon name="phone" /><span>Подзвонити</span></a>
+  <a class="btn btn--secondary callbar__btn" href={clinic.viber}><Icon name="viber" /><span>Viber</span></a>
+</div>
+<script>
+  // Shows the bar once the hero has left the screen. Without JS the bar is simply always there (mobile only).
+  const bar = document.querySelector<HTMLElement>("[data-callbar]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.classList.add("is-armed");
+    new IntersectionObserver(([e]) => bar.classList.toggle("is-shown", !e.isIntersecting), { threshold: 0 }).observe(hero);
+  }
+</script>

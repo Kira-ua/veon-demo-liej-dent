@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/img/logo.png";
+import logoMark from "../assets/img/logo-mark.png";
+import { clinic } from "../data/clinic";
+
+const anchors = [
+  { href: "#services", label: "Послуги" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#implants", label: "Імплантація" },
+  { href: "#doctors", label: "Лікарі" },
+  { href: "#clinic", label: "Клініка" },
+  { href: "#contacts", label: "Контакти" },
+];
+const futurePages = ["Про клініку", "Лікарі", "Ціни", "Страхові програми", "Українцям за кордоном", "Журнал"];
+const note = "Розділ у розробці";
+---
+<header class="site-header" data-header data-rec="I-R02,W-SP-R003">
+  <div class="container site-header__inner">
+    <a class="logo" href="#top" aria-label="Ліей-Дент, на початок сторінки">
+      <Image src={logo} alt="" width={176} height={36} densities={[1, 2]} loading="eager" class="logo__img logo__img--full" />
+      <Image src={logoMark} alt="" width={43} height={30} densities={[1, 1.5]} loading="eager" class="logo__img logo__img--mark" />
+    </a>
+
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul class="nav__list">
+        {anchors.map((a) => <li><a class="nav__link" href={a.href}>{a.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={clinic.phone.href}>{clinic.phone.text}</a>
+      <a class="btn btn--primary btn--sm header-book" href="#contacts">Записатись</a>
+      <a class="btn btn--primary btn--sm header-call" href={clinic.phone.href}>
+        <Icon name="phone" size={18} /><span>Подзвонити</span>
+      </a>
+      <details class="mnav" data-mnav>
+        <summary class="mnav__toggle">
+          <span class="mnav__open"><Icon name="menu" size={20} /><span>Меню</span></span>
+          <span class="mnav__close"><Icon name="close" size={20} /><span>Закрити</span></span>
+        </summary>
+        <div class="mnav__sheet" id="mobile-menu">
+          <nav aria-label="Меню" class="mnav__nav">
+            <ul class="mnav__anchors">
+              {anchors.map((a) => <li><a class="mnav__link" href={a.href}>{a.label}</a></li>)}
+            </ul>
+            <p class="mnav__label">Сторінки сайту</p>
+            <ul class="mnav__future">
+              {futurePages.map((p) => <li><FutureLink note={note}>{p}</FutureLink></li>)}
+            </ul>
+          </nav>
+          <div class="mnav__channels">
+            <a class="btn btn--primary btn--block" href={clinic.phone.href}><Icon name="phone" /><span>Подзвонити</span></a>
+            <a class="btn btn--secondary btn--block" href={clinic.viber}><Icon name="viber" /><span>Написати у Viber</span></a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Compact header after scroll (transform/opacity only) and closing the details-based mobile menu.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const menu = document.querySelector<HTMLDetailsElement>("[data-mnav]");
+  if (header) {
+    const sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.className = "header-sentinel";
+    document.body.prepend(sentinel);
+    new IntersectionObserver(([e]) => header.classList.toggle("is-compact", !e.isIntersecting)).observe(sentinel);
+  }
+  if (menu) {
+    const summary = menu.querySelector("summary");
+    const sync = () => {
+      summary?.setAttribute("aria-expanded", String(menu.open));
+      document.documentElement.classList.toggle("menu-open", menu.open);
+    };
+    sync();
+    menu.addEventListener("toggle", sync);
+    menu.querySelectorAll<HTMLAnchorElement>("a[href^='#']").forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) { menu.open = false; summary?.focus(); }
+    });
+    window.matchMedia("(min-width: 1200px)").addEventListener("change", (m) => { if (m.matches) menu.open = false; });
+  }
+</script>

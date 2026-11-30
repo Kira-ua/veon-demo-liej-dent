@@ -1,0 +1,75 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import himka from "../assets/img/himka.jpg";
+import { clinic, implantBrands } from "../data/clinic";
+---
+<Section id="implants" class="implants field">
+  <div class="container implants__grid">
+    <div class="implants__intro">
+      <h2 class="section-title" data-reveal>Імплантація з гарантією 15 років</h2>
+      <p class="implants__figure" aria-hidden="true">15 років</p>
+      <div class="implants__span" aria-hidden="true">
+        <span class="implants__year">2026</span>
+        <span class="implants__seg" data-reveal="line"></span>
+        <span class="implants__year">2041</span>
+      </div>
+      <p class="implants__text">Імплант, встановлений у 2026 році, — під гарантією клініки до 2041-го. Це окрема гарантія клініки, крім довічної гарантії виробника.</p>
+      <p class="implants__text">Після операції ви отримуєте паспорт імпланта із серійним номером.</p>
+    </div>
+
+    <div class="implants__prices">
+      <fieldset class="brands">
+        <legend class="brands__legend">Ціна за брендом імпланта</legend>
+        <div class="brands__switch">
+          {implantBrands.map((b, i) => (
+            <label class="brands__opt">
+              <input type="radio" name="brand" value={b.id} id={`brand-${b.id}`} checked={i === 0} />
+              <span>{b.name}</span>
+            </label>
+          ))}
+        </div>
+        <div class="brands__panels">
+          {implantBrands.map((b) => (
+            <div class="brand-panel" data-brand={b.id}>
+              <p class="brand-panel__name">{b.name}</p>
+              {b.stage1 ? (
+                <dl class="stages">
+                  <div class="stage">
+                    <dt>I етап: імплант</dt>
+                    <dd><span class="stage__sum">{b.stage1}</span> грн</dd>
+                  </div>
+                  <div class="stage">
+                    <dt>II етап: формувач, абатмент і коронка</dt>
+                    <dd><span class="stage__sum">{b.stage2}</span> грн</dd>
+                  </div>
+                </dl>
+              ) : (
+                <p class="stage__consult">Ціну на Osstem лікар називає на консультації.</p>
+              )}
+            </div>
+          ))}
+        </div>
+        <p class="brands__final">Остаточна ціна — після огляду та 3D КТ.</p>
+      </fieldset>
+
+      <dl class="implants__extra">
+        <div><dt>Кісткова пластика</dt><dd>≈12 000–27 000 грн</dd></div>
+        <div><dt>Синус-ліфтинг</dt><dd>від ≈7 800 грн</dd></div>
+      </dl>
+
+      <div class="surgeon">
+        <Picture src={himka} formats={["avif", "webp"]} widths={[96, 192]} sizes="96px" alt="Хімка Володимир Зеновійович" class="surgeon__img" loading="lazy" />
+        <p class="surgeon__text">Імплантацію проводить <strong>Хімка Володимир Зеновійович</strong>, засновник клініки, хірург-імплантолог вищої категорії.</p>
+      </div>
+
+      <div class="implants__cta">
+        <a class="btn btn--primary" href={clinic.viber}><Icon name="viber" /><span>Запитати вартість у Viber</span></a>
+        <a class="field-phone" href={clinic.phone.href}>{clinic.phone.text}</a>
+        <FutureLink note="Розділ у розробці" class="on-field">Детальніше про імплантацію</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>

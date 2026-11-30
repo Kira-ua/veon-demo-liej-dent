@@ -1,0 +1,63 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { clinic } from "../data/clinic";
+
+// The red line: positions are proportional to the years 1995 → 2041 (W-F001, W-F009).
+const span = 2041 - 1995;
+const marks = [
+  { year: 1995, text: "перший кабінет у Львові" },
+  { year: 2010, text: "відкрилися на Сихові" },
+  { year: 2026, text: "сьогодні" },
+  { year: 2041, text: "гарантія на імплант, встановлений сьогодні" },
+].map((m, i) => {
+  const pos = ((m.year - 1995) / span) * 100;
+  // marks appear as the line reaches them (900 ms to 2026), 2041 last
+  const delay = m.year === 2041 ? 1250 : Math.round(120 + (pos / 67.4) * 780);
+  return { ...m, pos, i, delay };
+});
+const today = ((2026 - 1995) / span) * 100;
+---
+<Section id="hero" class="hero" rec="I-R01,G-R002">
+  <div class="container hero__grid">
+    <div class="hero__main">
+      <h1 class="hero__title">Сімейна стоматологія на Сихові з 1995 року</h1>
+      <p class="hero__lede">Лікар, ціна і план — до того, як ви сіли в крісло.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href={clinic.phone.href} data-rec="I-R07,W-SP-R009">
+          <Icon name="phone" /><span>Подзвонити</span>
+        </a>
+        <a class="btn btn--secondary btn--lg" href={clinic.viber}><Icon name="viber" /><span>Viber</span></a>
+        <a class="hero__number" href={clinic.phone.href}>{clinic.phone.text}</a>
+      </div>
+      <p class="hero__hours">
+        <span>Пн–Сб 9:00–21:00</span>
+        <span>Невідкладна допомога</span>
+      </p>
+    </div>
+
+    <nav class="hero__routes" aria-label="З чим ви прийшли" data-rec="I-R02">
+      <p class="hero__routes-label">З чим ви прийшли</p>
+      <ul>
+        <li><a class="route" href="#likuvannya">Болить зуб</a></li>
+        <li><a class="route" href="#dytyacha">Дитина</a></li>
+        <li><a class="route" href="#implants">Імплант або протез</a></li>
+      </ul>
+    </nav>
+
+    <figure class="timeline" aria-label="Від 1995 до 2041 року">
+      <div class="timeline__track" aria-hidden="true">
+        <span class="timeline__line" style={`--to:${today}%`}></span>
+        <span class="timeline__future" style={`--from:${today}%`}></span>
+      </div>
+      <ol class="timeline__marks">
+        {marks.map((m) => (
+          <li class:list={["timeline__mark", { "is-future": m.year === 2041 }]} style={`--pos:${m.pos}%; --i:${m.i}; --d:${m.delay}ms`}>
+            <span class="timeline__year">{m.year}</span>
+            <span class="timeline__text">{m.text}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  </div>
+</Section>

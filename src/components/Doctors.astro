@@ -1,0 +1,50 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import founder from "../assets/img/founder.jpg";
+import rudnicka from "../assets/img/rudnicka.jpg";
+import chuhnicka from "../assets/img/chuhnicka.jpg";
+import grinechko from "../assets/img/grinechko.jpg";
+
+// W-F006, C-007; founder's words are quoted from the clinic's current homepage.
+const team = [
+  { img: rudnicka, name: "Рудніцька Ольга Богданівна", role: "Дитячий стоматолог" },
+  { img: chuhnicka, name: "Чухніцька Лілія Андріївна", role: "Стоматолог-терапевт" },
+  { img: grinechko, name: "Гринечко Олеся Олегівна", role: "Лікар-ортодонт, приймає дітей з 2 років" },
+];
+const note = "Розділ у розробці";
+---
+<Section id="doctors" class="doctors">
+  <div class="container">
+    <h2 class="section-title doctors__title" data-reveal>Лікарі</h2>
+
+    <div class="founder">
+      <div class="founder__photo">
+        <Picture src={founder} formats={["avif", "webp"]} widths={[360, 560, 842]} sizes="(min-width: 1024px) 40vw, (min-width: 768px) 45vw, 100vw" alt="Хімка Володимир Зеновійович у кабінеті клініки" loading="lazy" data-rec="W-SP-R004" />
+      </div>
+      <figure class="founder__words">
+        <blockquote>
+          <p>Складні випадки хірургії, імплантації та протезування я веду особисто. Перед початком лікування пояснюю план і чому пропоную саме такий підхід.</p>
+          <p>Понад 30 років я тримаюся принципу: немає меж досконалості.</p>
+        </blockquote>
+        <figcaption>
+          <span class="founder__name">Хімка Володимир Зеновійович</span>
+          <span class="founder__role">Засновник клініки, головний лікар, хірург-імплантолог вищої категорії</span>
+        </figcaption>
+        <FutureLink note={note}>Сторінка лікаря</FutureLink>
+      </figure>
+    </div>
+
+    <ul class="team">
+      {team.map((d) => (
+        <li class="doc">
+          <Picture src={d.img} formats={["avif", "webp"]} widths={[320, 480, 640]} sizes="(min-width: 1024px) 26vw, (min-width: 600px) 30vw, 100vw" alt={d.name} class="doc__img" loading="lazy" />
+          <h3 class="doc__name">{d.name}</h3>
+          <p class="doc__role">{d.role}</p>
+          <FutureLink note={note}>Сторінка лікаря</FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

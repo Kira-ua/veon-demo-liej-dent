@@ -1,0 +1,42 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinic, services } from "../data/clinic";
+---
+<Section id="services" class="services" rec="I-R03">
+  <div class="container">
+    <div class="section-head services__head">
+      <h2 class="section-title" data-reveal>Послуги і ціни</h2>
+      <p class="section-sub">Ціни з прайсу клініки. Після огляду ви отримуєте письмовий план з вартістю кожного етапу.</p>
+      <a class="text-btn" href={clinic.phone.href}><Icon name="phone" size={18} /><span>Подзвонити і записатись</span></a>
+    </div>
+
+    <div class="svc-grid" id="prices">
+      {services.map((g) => (
+        <article class:list={["svc", { "svc--wide": g.wide }]} id={g.id} aria-labelledby={`${g.id}-t`}>
+          <h3 class="svc__title" id={`${g.id}-t`}>{g.title}</h3>
+          <p class="svc__lead"><span class="svc__price">{g.lead}</span><span class="svc__lead-note">{g.leadNote}</span></p>
+          <ul class="svc__rows">
+            {g.rows.map((r) => (
+              <li class="svc__row"><span>{r.name}</span>{r.price && <span class="svc__row-price">{r.price}</span>}</li>
+            ))}
+          </ul>
+          {g.more.length > 0 && (
+            <details class="svc__more">
+              <summary>Ще {g.more.length === 1 ? "одна послуга" : `${g.more.length} послуги`}</summary>
+              <ul class="svc__rows">
+                {g.more.map((m) => <li class="svc__row"><span>{m}</span></li>)}
+              </ul>
+            </details>
+          )}
+          <div class="svc__foot">
+            {g.extra && <a class="text-link" href={g.extra.href}>{g.extra.text}</a>}
+            <FutureLink note="Розділ у розробці" class="svc__future">Детальніше про напрямок</FutureLink>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="services__note">Консультація стоматолога — 500 грн; безкоштовно, якщо лікування почали в той самий візит.</p>
+  </div>
+</Section>
